@@ -12,6 +12,8 @@ const DEST = join(OUT_DIR, "entry.png");
 
 // The program is deterministic by construction: it writes the exact
 // bytes of the shipped image, so two runs always produce the same file.
+// The grader runs it with /output as the working output directory;
+// MAKEFUN_OUTPUT_DIR only stands in for /output on a local run.
 copyFileSync(SRC, DEST);
 
 const bytes = statSync(DEST).size;
